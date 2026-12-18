@@ -1,0 +1,6 @@
+Fonts used by MoneyWise (self-hosted, Latin subset)
+
+DM Sans   - SIL Open Font License 1.1 (full text: DMSans-OFL.txt)
+Poppins   - SIL Open Font License 1.1, by Indian Type Foundry (https://github.com/itfoundry/poppins)
+
+Both licenses allow free use, including in websites and apps. The full license text is at https://openfontlicense.org

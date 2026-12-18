@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="MoneyWise"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B88A"/><stop offset="1" stop-color="#0A5F4D"/></linearGradient>
+<linearGradient id="coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD866"/><stop offset="1" stop-color="#F5A524"/></linearGradient>
+</defs><rect width="260" height="260" rx="64" fill="url(#bg)"/><rect x="48" y="180" width="34" height="60" rx="8" fill="#fff" opacity=".55"/>
+<rect x="92" y="150" width="34" height="90" rx="8" fill="#fff" opacity=".75"/>
+<rect x="136" y="115" width="34" height="125" rx="8" fill="#fff"/>
+<circle cx="186" cy="100" r="58" fill="url(#coin)" stroke="#fff" stroke-width="8"/><g fill="none" stroke="#0A5F4D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(186,100) scale(1) translate(-186,-109)">
+<path d="M164 80 H208"/><path d="M164 95 H208"/><path d="M166 80 H184 C204 80 204 112 184 112 H166 L200 138"/></g></svg>

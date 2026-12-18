@@ -1,0 +1,14 @@
+{
+  "name": "moneywise",
+  "version": "1.0.0",
+  "description": "MoneyWise: a pocket money and savings tracker for students. Plain HTML, CSS and JavaScript; data stays in the browser.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/logic.test.js",
+    "test:e2e": "node --test tests/e2e.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

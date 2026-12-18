@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="MoneyWise"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B88A"/><stop offset="1" stop-color="#0A5F4D"/></linearGradient>
+<linearGradient id="coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD866"/><stop offset="1" stop-color="#F5A524"/></linearGradient>
+</defs><rect width="260" height="260" rx="64" fill="url(#bg)"/><circle cx="124" cy="140" r="86" fill="none" stroke="#fff" stroke-width="12" opacity=".5"/>
+<circle cx="124" cy="140" r="56" fill="none" stroke="#fff" stroke-width="12"/>
+<circle cx="124" cy="140" r="30" fill="url(#coin)" stroke="#fff" stroke-width="6"/><g fill="none" stroke="#0A5F4D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(124,140) scale(0.5) translate(-186,-109)">
+<path d="M164 80 H208"/><path d="M164 95 H208"/><path d="M166 80 H184 C204 80 204 112 184 112 H166 L200 138"/></g>
+<path d="M130 134 L206 58" stroke="#FFD866" stroke-width="9" stroke-linecap="round"/>
+<path d="M206 58 L206 90 M206 58 L174 58" stroke="#FFD866" stroke-width="9" stroke-linecap="round"/></svg>

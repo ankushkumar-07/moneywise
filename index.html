@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MoneyWise: pocket money and savings tracker</title>
+  <meta name="description" content="MoneyWise helps students record pocket money and spending, see where it goes, and save for a goal by a date. No login. Your data stays in your browser.">
+  <meta name="theme-color" content="#0a5f4d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MoneyWise">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="MoneyWise home">
+      <img src="assets/logo-icon.svg" width="36" height="36" alt="">
+      <span class="brand-name">Money<span class="brand-wise">Wise</span></span>
+    </a>
+    <details class="menu" id="menu">
+      <summary>More</summary>
+      <div class="menu-panel">
+        <button type="button" class="menu-item" id="btn-sample">Load sample data</button>
+        <button type="button" class="menu-item menu-item-danger" id="btn-reset">Reset all data</button>
+      </div>
+    </details>
+  </header>
+
+  <div id="storage-warning" class="banner banner-warn" role="status" hidden>
+    Your browser is not letting MoneyWise save data. Entries will be lost when you close or refresh this tab.
+  </div>
+
+  <main id="main" tabindex="-1">
+    <span id="top"></span>
+
+    <!-- Goal (F5) -->
+    <section class="hero" id="goal" aria-labelledby="goal-title">
+      <div id="goal-view"></div>
+
+      <form id="goal-form" class="goal-form" novalidate hidden>
+        <h2 id="goal-form-title" class="goal-form-title">Set your savings goal</h2>
+        <div class="goal-fields">
+          <div class="field">
+            <label for="g-name">What are you saving for?</label>
+            <input id="g-name" name="name" type="text" autocomplete="off" placeholder="e.g. Headphones" aria-describedby="err-g-name">
+            <p class="field-error" id="err-g-name" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="g-target">Target amount</label>
+            <div class="money-input"><span aria-hidden="true">&#8377;</span>
+              <input id="g-target" name="target" type="text" inputmode="decimal" autocomplete="off" placeholder="2000" aria-describedby="err-g-target">
+            </div>
+            <p class="field-error" id="err-g-target" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="g-date">Reach it by</label>
+            <input id="g-date" name="date" type="date" aria-describedby="err-g-date">
+            <p class="field-error" id="err-g-date" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold">Save goal</button>
+          <button type="button" class="btn btn-light" id="goal-cancel" hidden>Cancel</button>
+          <button type="button" class="btn btn-light" id="goal-remove" hidden>Remove goal</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Totals (F5) -->
+    <section class="totals" aria-label="Totals">
+      <div class="total">
+        <span class="total-label">Money received</span>
+        <span class="total-value total-in" id="t-received">&#8377;0</span>
+      </div>
+      <div class="total">
+        <span class="total-label">Money spent</span>
+        <span class="total-value total-out" id="t-spent">&#8377;0</span>
+      </div>
+      <div class="total total-balance">
+        <span class="total-label">Balance</span>
+        <span class="total-value" id="t-balance">&#8377;0</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="col col-left">
+
+        <!-- Add / edit an entry (F1, F3) -->
+        <section class="panel entry-panel" id="add" aria-labelledby="form-title">
+          <h2 id="form-title">Add an entry</h2>
+          <p class="edit-banner" id="edit-banner" hidden></p>
+          <form id="entry-form" novalidate>
+            <fieldset class="seg">
+              <legend class="sr-only">Money in or money out</legend>
+              <label class="seg-opt seg-out"><input type="radio" name="type" value="out" checked><span>Money out</span></label>
+              <label class="seg-opt seg-in"><input type="radio" name="type" value="in"><span>Money in</span></label>
+            </fieldset>
+            <p class="field-error" id="err-type" aria-live="polite"></p>
+
+            <div class="field">
+              <label for="f-date">Date</label>
+              <input id="f-date" name="date" type="date" aria-describedby="err-date">
+              <p class="field-error" id="err-date" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-category">Category</label>
+              <select id="f-category" name="category" aria-describedby="err-category"></select>
+              <p class="field-error" id="err-category" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-amount">Amount</label>
+              <div class="money-input"><span aria-hidden="true">&#8377;</span>
+                <input id="f-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="err-amount">
+              </div>
+              <p class="field-error" id="err-amount" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-note">Note <span class="optional">(optional)</span></label>
+              <input id="f-note" name="note" type="text" autocomplete="off" placeholder="e.g. canteen lunch" aria-describedby="err-note">
+              <p class="field-error" id="err-note" aria-live="polite"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="entry-submit">Add entry</button>
+              <button type="button" class="btn btn-ghost" id="entry-cancel" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Bonus: budget, streak, milestones -->
+        <section class="panel extras-panel" id="extras" aria-labelledby="extras-title">
+          <h2 id="extras-title">Budget and streaks</h2>
+
+          <div class="extra-block">
+            <h3>Monthly spending budget</h3>
+            <form id="budget-form" class="budget-form" novalidate>
+              <div class="field">
+                <label for="b-amount" class="sr-only">Monthly budget in rupees</label>
+                <div class="money-input"><span aria-hidden="true">&#8377;</span>
+                  <input id="b-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1200" aria-describedby="err-budget">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-small">Set budget</button>
+              <button type="button" class="btn btn-ghost btn-small" id="budget-clear" hidden>Clear</button>
+            </form>
+            <p class="field-error" id="err-budget" aria-live="polite"></p>
+            <div id="budget-view"></div>
+          </div>
+
+          <div class="extra-block">
+            <h3>No-spend streak</h3>
+            <div id="streak-view"></div>
+          </div>
+
+          <div class="extra-block">
+            <h3>Savings milestones</h3>
+            <ul class="badges" id="badges"></ul>
+          </div>
+        </section>
+      </div>
+
+      <div class="col col-right">
+
+        <!-- Smart alerts (F6) -->
+        <section class="panel alerts-panel" id="alerts" aria-labelledby="alerts-title">
+          <h2 id="alerts-title">Smart alerts</h2>
+          <ul class="alerts" id="alerts-list"></ul>
+        </section>
+
+        <!-- Spending by category (F5) -->
+        <section class="panel chart-panel" id="chart" aria-labelledby="chart-title">
+          <h2 id="chart-title">Where your money went</h2>
+          <div id="chart-view"></div>
+        </section>
+
+        <!-- Spending report: last 7 days, 30 days, this month (bonus) -->
+        <section class="panel report-panel" id="report" aria-labelledby="report-title">
+          <div class="panel-head">
+            <h2 id="report-title">Spending report</h2>
+            <p class="panel-sub" id="report-range"></p>
+          </div>
+          <div class="rtabs" id="report-tabs" role="group" aria-label="Report period">
+            <button type="button" data-period="7d" aria-pressed="true">Last 7 days</button>
+            <button type="button" data-period="30d" aria-pressed="false">Last 30 days</button>
+            <button type="button" data-period="month" aria-pressed="false">This month</button>
+          </div>
+          <div id="report-view" aria-live="polite"></div>
+        </section>
+
+        <!-- History, filter and search (F2, F3, F4) -->
+        <section class="panel history-panel" id="history" aria-labelledby="history-title">
+          <div class="panel-head">
+            <h2 id="history-title">History</h2>
+            <p class="panel-sub" id="history-count"></p>
+          </div>
+
+          <form class="filters" id="filters" role="search" aria-label="Filter and search entries" novalidate>
+            <div class="field field-search">
+              <label for="flt-q">Search</label>
+              <input id="flt-q" type="search" autocomplete="off" placeholder="Note, category or amount">
+            </div>
+            <div class="field field-money">
+              <label for="flt-type">Money</label>
+              <select id="flt-type">
+                <option value="all">All</option>
+                <option value="in">Money in</option>
+                <option value="out">Money out</option>
+              </select>
+            </div>
+            <div class="field field-cat">
+              <label for="flt-cat">Category</label>
+              <select id="flt-cat"></select>
+            </div>
+            <div class="field field-from">
+              <label for="flt-from">From</label>
+              <input id="flt-from" type="date">
+            </div>
+            <div class="field field-to">
+              <label for="flt-to">To</label>
+              <input id="flt-to" type="date">
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-ghost btn-small" id="flt-clear">Clear filters</button>
+            </div>
+            <p class="field-error filter-error" id="flt-error" aria-live="polite"></p>
+          </form>
+
+          <p class="history-summary" id="history-summary" aria-live="polite"></p>
+          <ul class="entries" id="history-list"></ul>
+          <div class="show-more" id="show-more-wrap" hidden>
+            <button type="button" class="btn btn-ghost" id="show-more">Show more entries</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>MoneyWise keeps your entries in this browser only. There is no account and nothing is sent anywhere. All sample data is made up.</p>
+    <p>Built for the IAIB 2026 screening round.</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Jump to a section">
+    <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Goal</span></a>
+    <a href="#alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span>Alerts</span></a>
+    <a href="#add" class="bottom-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></a>
+    <a href="#chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/></svg><span>Chart</span></a>
+    <a href="#report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Report</span></a>
+    <a href="#history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg><span>History</span></a>
+  </nav>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-ghost" id="confirm-cancel">Keep it</button>
+        <button type="submit" value="ok" class="btn btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/logic.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Lets the app work offline once it has been opened (only on https or localhost).
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    }
+  </script>
+</body>
+</html>

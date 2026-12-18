@@ -1,0 +1,176 @@
+1
+00:00:00,150 --> 00:00:01,594
+Hi! This is MoneyWise,
+
+2
+00:00:01,624 --> 00:00:05,148
+a pocket money and savings tracker made for students.
+
+3
+00:00:05,178 --> 00:00:07,494
+It shows you where your money goes,
+
+4
+00:00:07,524 --> 00:00:11,316
+and turns your savings goal into one simple daily number.
+
+5
+00:00:11,650 --> 00:00:15,805
+Meet Kabir. He gets pocket money, spends it on snacks,
+
+6
+00:00:15,835 --> 00:00:19,991
+bus rides and books, and wants to save for headphones.
+
+7
+00:00:20,021 --> 00:00:25,029
+But by the end of the month, he never knows where the money went.
+
+8
+00:00:25,059 --> 00:00:28,207
+MoneyWise is built for students like him.
+
+9
+00:00:28,237 --> 00:00:31,153
+It works on any phone, needs no login,
+
+10
+00:00:31,183 --> 00:00:34,176
+and keeps your data on your own device.
+
+11
+00:00:34,406 --> 00:00:37,973
+Let's try it. First, adding an entry.
+
+12
+00:00:38,003 --> 00:00:43,320
+If I leave the amount empty, or type a negative number,
+
+13
+00:00:43,350 --> 00:00:46,917
+the app tells me exactly what to fix.
+
+14
+00:00:46,947 --> 00:00:52,362
+Now a valid one: fifteen hundred rupees of pocket money.
+
+15
+00:00:52,392 --> 00:00:56,931
+It is saved instantly, and the balance updates.
+
+16
+00:00:57,262 --> 00:01:03,100
+Next, a savings goal. Headphones, two thousand rupees, in twenty days.
+
+17
+00:01:03,130 --> 00:01:06,034
+The goal card shows a progress bar,
+
+18
+00:01:06,064 --> 00:01:11,484
+and the dashboard shows total received, total spent, and balance.
+
+19
+00:01:11,814 --> 00:01:15,628
+Load the sample data, and the smart alerts appear.
+
+20
+00:01:15,658 --> 00:01:20,472
+Save fifty-five rupees a day to reach your goal in twenty days.
+
+21
+00:01:20,502 --> 00:01:24,470
+And, snacks are forty-five percent of your spending,
+
+22
+00:01:24,500 --> 00:01:27,700
+with a donut chart showing every category.
+
+23
+00:01:28,030 --> 00:01:31,135
+Everything is saved, newest first.
+
+24
+00:01:31,165 --> 00:01:35,469
+Even after I refresh the page, nothing is lost.
+
+25
+00:01:35,800 --> 00:01:39,406
+I can filter by type, category or dates,
+
+26
+00:01:39,436 --> 00:01:42,406
+or search for a word, like pizza.
+
+27
+00:01:42,736 --> 00:01:46,400
+Made a mistake? Edit any entry, or delete it,
+
+28
+00:01:46,430 --> 00:01:50,670
+and the totals, chart and alerts update immediately.
+
+29
+00:01:51,000 --> 00:01:54,688
+The spending report shows seven days, thirty days,
+
+30
+00:01:54,718 --> 00:01:57,366
+or this month, by category and item.
+
+31
+00:01:58,146 --> 00:02:01,006
+It works just as well on a small phone,
+
+32
+00:02:01,036 --> 00:02:03,600
+with big buttons and a bottom menu.
+
+33
+00:02:03,980 --> 00:02:09,417
+How is it built? I vibe coded it with Claude, an AI assistant.
+
+34
+00:02:09,447 --> 00:02:14,973
+The IAIB rules allow AI tools, and I list Claude in the README.
+
+35
+00:02:15,003 --> 00:02:19,912
+It is plain HTML, CSS and JavaScript, with no libraries.
+
+36
+00:02:19,942 --> 00:02:24,939
+Data lives in local storage, the chart is hand-drawn SVG,
+
+37
+00:02:24,969 --> 00:02:30,495
+and money is counted in paise, so there are no rounding errors.
+
+38
+00:02:30,525 --> 00:02:34,464
+Seventy-one automated tests check everything.
+
+39
+00:02:34,494 --> 00:02:40,284
+One problem I solved: on small phones the date filters overlapped,
+
+40
+00:02:40,314 --> 00:02:42,666
+so I redesigned the layout.
+
+41
+00:02:43,046 --> 00:02:45,533
+Next, I would add CSV export,
+
+42
+00:02:45,563 --> 00:02:49,526
+recurring pocket money, and an AI money coach.
+
+43
+00:02:49,556 --> 00:02:52,391
+Thank you for watching MoneyWise.
+
+44
+00:02:52,421 --> 00:02:54,388
+Save smart, spend wise.
+
