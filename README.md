@@ -8,8 +8,8 @@ MoneyWise helps students see where their pocket money goes and how much to save 
 
 Built for the **IAIB 2026 screening round** (problem statement: *MoneyWise*). Everything the brief asks for is listed, with where to find it in this repo, in [docs/IAIB-CHECKLIST.md](docs/IAIB-CHECKLIST.md).
 
-- **Live app:** https://YOUR-USERNAME.github.io/moneywise/ *(replace with your link)*
-- **Explanation video:** *(paste your Google Drive or unlisted YouTube link)*  
+- **Live app:**https://ankushkumar-07.github.io/moneywise/
+- **Explanation video:** https://drive.google.com/file/d/13QZaEt6W3FxvUjd8P1xUIPVHNI4aXbv-/view?usp=sharing
   Script and subtitles: [docs/VIDEO-SCRIPT.md](docs/VIDEO-SCRIPT.md)
 
 > All data in this project is made up. No real personal details are used.
